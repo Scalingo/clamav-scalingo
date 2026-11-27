@@ -1,0 +1,34 @@
+{
+  "name": "ClamAV",
+  "description": "Deploy ClamAV on Scalingo",
+  "website": "https://www.clamav.net/",
+  "repository": "https://github.com/Scalingo/clamav-scalingo",
+  "logo": ""
+  "env": {
+    "BUILDPACK_URL": {
+      "description": "Buildpack used to deploy ClamAV",
+      "value": "https://github.com/Scalingo/clamav-buildpack",
+      "required": true
+    },
+    "CLAMAV_TCP_ADDR": {
+      "description": "Address on which clamd listens.",
+      "value": "$SCALINGO_PRIVATE_HOSTNAME",
+      "required": false
+    },
+    "CLAMAV_TCP_PORT": {
+      "description": "Port on which clamd listens.",
+      "value": 3310,
+      "required": false
+    }
+  },
+  "formation": {
+    "web": {
+      "size": "M",
+      "amount": 0
+    },
+    "clamav": {
+      "size": "2XL",
+      "amount": 1
+    }
+  }
+}
