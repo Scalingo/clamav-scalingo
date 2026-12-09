@@ -10,14 +10,44 @@
       "value": "https://github.com/Scalingo/clamav-buildpack",
       "required": true
     },
+    "CLAMAV_VERSION": {
+      "description": "Version of ClamAV to deploy.",
+      "value": "",
+      "required": false
+    },
+    "CLAMAV_DATABASE_MIRROR": {
+      "description": "URL of the ClamAV virus signature database mirror to use.",
+      "value": "database.clamav.net",
+      "required": false
+    },
     "CLAMAV_TCP_ADDR": {
-      "description": "Address on which clamd listens.",
-      "value": "$SCALINGO_PRIVATE_HOSTNAME",
+      "description": "IP address that ClamAV's clamd daemon binds to for TCP connections.",
+      "value": "",
       "required": false
     },
     "CLAMAV_TCP_PORT": {
-      "description": "Port on which clamd listens.",
-      "value": 3310,
+      "description": "Port that ClamAV's clamd daemon binds to for TCP connections.",
+      "value": "",
+      "required": false
+    },
+    "CLAMAV_LOCAL_SOCKET": {
+      "description": "Makes ClamAV's clamd daemon listens on the local UNIX socket /app/clamav/run/clamd.socket.",
+      "value": "",
+      "required": false
+    },
+    "CLAMAV_DISABLE_CLAMD": {
+      "description": "When set to any value, prevents ClamAV's clamd daemon to run.",
+      "value": "",
+      "required": false
+    },
+    "CLAMAV_DISABLE_FRESHCLAM": {
+      "description": "When set to any value, prevents ClamAV's freshclam daemon to run.",
+      "value": "",
+      "required": false
+    },
+    "CLAMAV_DISABLE_CONCURRENT_RELOAD": {
+      "description": "When se to 'yes', disables non-blocking virus database reloads.",
+      "value": "",
       "required": false
     }
   },
