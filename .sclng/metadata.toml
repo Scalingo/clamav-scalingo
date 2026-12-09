@@ -1,0 +1,8 @@
+dependencies = ["https://github.com/scalingo/buildpack-cmnlib"]
+description = "Boilerplate for ClamAV deployments"
+flags = ["scalingo-app"]
+languages = ["javascript", "yaml"]
+owner = "team-infrastructure-services@scalingo.com"
+team = "IST"
+tier = 2
+version = "1.1.2"
